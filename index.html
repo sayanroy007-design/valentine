@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>💘 Will You Be My Valentine?</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(160deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .screen {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stickers {
+    font-size: 56px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin: 10px 0;
+  }
+
+  p {
+    font-size: 17px;
+    opacity: 0.85;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 40px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(255,77,109,0.3);
+  }
+
+  .no {
+    background: #f2f2f2;
+    color: #666;
+    position: relative;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 25px;
+    margin-top: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+  <div class="stickers">💘🐶✨</div>
+  <h1>Hey my love 💕</h1>
+  <p>I have something important to ask you…</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="next()">Tell me 💖</button>
+  </div>
+</div>
+
+<script>
+  const steps = [
+    {
+      stickers: "🥰🌸",
+      title: "You make my world brighter",
+      text: "Every single day feels better with you in it.",
+      yes: "That’s true 💕"
+    },
+    {
+      stickers: "🐶💞",
+      title: "You’re my favorite person",
+      text: "My safe place. My happy place.",
+      yes: "Aww 🥺"
+    },
+    {
+      stickers: "💖✨",
+      title: "So I need to ask you something…",
+      text: "Something very important 👀",
+      yes: "Okay 😍"
+    },
+    {
+      stickers: "💍💘",
+      title: "Will you be my Valentine?",
+      text: "Today, tomorrow, always.",
+      yes: "YES 💖"
+    }
+  ];
+
+  let index = 0;
+
+  function next() {
+    if (index < steps.length) {
+      const s = steps[index];
+      document.getElementById("screen").innerHTML = `
+        <div class="stickers">${s.stickers}</div>
+        <h1>${s.title}</h1>
+        <p>${s.text}</p>
+        <div class="buttons">
+          <button class="yes" onclick="next()">${s.yes}</button>
+          <button class="no" onclick="escapeNo(this)">No 🙈</button>
+        </div>
+      `;
+      index++;
+    } else {
+      finalScreen();
+    }
+  }
+
+  function escapeNo(btn) {
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 60 + "%";
+    btn.style.top = Math.random() * 70 + "%";
+  }
+
+  function finalScreen() {
+    document.getElementById("screen").innerHTML = `
+      <div class="stickers">💖🐶💖</div>
+      <h1>She said YES!!! 😍</h1>
+      <p>Happy Valentine’s Day, my love 💌</p>
+      <img src="valentine.jpg" alt="Us ❤️">
+    `;
+  }
+</script>
+
+</body>
+</html>
